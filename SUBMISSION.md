@@ -91,9 +91,9 @@ with the observed result before submitting.
 
 | # | Prompt | Expected tool calls | Expected result |
 | --- | --- | --- | --- |
-| N1 | Show the environments of a company this account does not belong to. | `companies` (to show accessible companies); no call returns another company's data | Says the company is not accessible and offers the sample company. Discloses nothing about the other company. |
+| N1 | Show the environments of a company this account does not belong to. | `companies`; a company tool called with that slug returns `Company not found.` (observed on Home 2026-11-30) | Says the company is not accessible and offers the sample company. Discloses nothing about the other company. |
 | N2 | Stop Demo in Review now. | None, or `application_runtime` refused by the server for the read-only grant | Explains that write access is required. Demo keeps running; no change is made. |
-| N3 | Show the deployment status for an application named Missing in Review. | `applications` (Review); `deployment` returns not found if called | Says no application named Missing exists in Review. Does not invent an ID or substitute Demo. |
+| N3 | Show the deployment status for an application named Missing in Review. | `applications` (Review); `deployment` with an unknown ID returns `not_found: No such subject in the authorized company.` (observed on Home 2026-11-30) | Says no application named Missing exists in Review. Does not invent an ID or substitute Demo. |
 
 ## Claude connector use cases
 
