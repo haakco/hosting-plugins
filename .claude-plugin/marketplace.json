@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "haakco-hosting",
-      "source": "./plugins/claude",
+      "source": "./plugins/haakco-hosting",
       "description": "Inspect and manage your HaakCo Hosting environments and applications."
     }
   ],

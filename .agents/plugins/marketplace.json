@@ -8,7 +8,7 @@
       "name": "haakco-hosting",
       "source": {
         "source": "local",
-        "path": "./plugins/openai"
+        "path": "./plugins/haakco-hosting"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -11,7 +11,7 @@
 | Documentation | https://hosting.haak.co/docs/mcp |
 | Privacy policy | https://hosting.haak.co/privacy |
 | Support | https://hosting.haak.co/contact |
-| Icon | `plugins/openai/assets/icon.png` |
+| Icon | `plugins/haakco-hosting/assets/icon.png` |
 
 ## OpenAI
 
@@ -42,7 +42,7 @@ and provide the listing information and three or more working examples.
 Keep any requested reviewer credentials out of the public repository.
 
 For a separate Claude plugin listing, choose **Plugin bundle** and select
-`plugins/claude` from this repository. Submit the remote connector separately
+`plugins/haakco-hosting` from this repository. Submit the remote connector separately
 and associate it with the bundle when the portal offers that option.
 
 [Connector submission](https://claude.com/docs/connectors/building/submission) ·

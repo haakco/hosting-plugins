@@ -30,6 +30,21 @@ In Claude Code, open `/mcp` and follow the sign-in prompts for HaakCo Hosting.
 
 Ask your assistant “Use Hosting to tell me which companies I can access.”
 
+## Things to ask
+
+The plugin includes skills for common Hosting tasks. Ask in plain words:
+
+| Ask | What happens |
+| --- | --- |
+| “Get me started with Hosting.” | Shows your account, access level, companies and applications. |
+| “Write a hosting.yaml for this project.” | Drafts a reviewable configuration against the current schema. Nothing is applied. |
+| “Why did my last deploy fail?” | Names what is serving and what failed, quotes the build log and gives the next step. |
+| “Is my site ready to launch?” | Lists what is verified, what is broken and what could not be checked. |
+| “Connect example.com to my app.” | Shows the DNS records Hosting expects and checks DNS and HTTPS. |
+| “Set up email for example.com.” | Walks through domain, mailboxes and mail-client settings. |
+
+Changes always show a preview and wait for your approval. A read-only grant cannot change anything.
+
 [Hosting documentation](https://hosting.haak.co/docs/mcp) ·
 [Support](https://hosting.haak.co/contact) ·
 [Privacy policy](https://hosting.haak.co/privacy)
