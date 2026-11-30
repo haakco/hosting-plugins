@@ -1,0 +1,20 @@
+{
+  "name": "haakco-plugins",
+  "interface": {
+    "displayName": "HaakCo Plugins"
+  },
+  "plugins": [
+    {
+      "name": "haakco-hosting",
+      "source": {
+        "source": "local",
+        "path": "./plugins/openai"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

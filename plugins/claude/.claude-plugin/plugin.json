@@ -1,0 +1,13 @@
+{
+  "name": "haakco-hosting",
+  "description": "Inspect and manage your HaakCo Hosting environments and applications.",
+  "version": "0.1.0",
+  "author": {
+    "name": "HaakCo",
+    "url": "https://hosting.haak.co"
+  },
+  "homepage": "https://hosting.haak.co",
+  "repository": "https://github.com/HaakCo/hosting-plugins",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://hosting.haak.co/privacy"
+}

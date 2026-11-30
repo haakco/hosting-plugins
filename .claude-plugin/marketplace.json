@@ -1,0 +1,14 @@
+{
+  "name": "haakco-plugins",
+  "owner": {
+    "name": "HaakCo"
+  },
+  "plugins": [
+    {
+      "name": "haakco-hosting",
+      "source": "./plugins/claude",
+      "description": "Inspect and manage your HaakCo Hosting environments and applications."
+    }
+  ],
+  "description": "HaakCo integrations for Claude Code."
+}

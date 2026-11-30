@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "haakco-hosting",
+  "description": "Inspect and manage your HaakCo Hosting environments and applications.",
+  "version": "0.1.0",
+  "author": {
+    "name": "HaakCo",
+    "url": "https://hosting.haak.co"
+  },
+  "homepage": "https://hosting.haak.co",
+  "repository": "https://github.com/HaakCo/hosting-plugins",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "HaakCo Hosting",
+        "shortDescription": "Inspect and manage your HaakCo Hosting environments and applications.",
+        "developerName": "HaakCo",
+        "category": "Productivity",
+        "websiteURL": "https://hosting.haak.co",
+        "privacyPolicyURL": "https://hosting.haak.co/privacy",
+        "termsOfServiceURL": "https://hosting.haak.co/terms",
+        "logo": "./assets/icon.png"
+      }
+    }
+  },
+  "license": "MIT"
+}
