@@ -12,6 +12,7 @@
 | Privacy policy | https://hosting.haak.co/privacy |
 | Support | https://hosting.haak.co/contact |
 | Icon | `plugins/haakco-hosting/assets/icon.png` |
+| Version | 0.2.0 |
 
 ## OpenAI
 
@@ -48,19 +49,95 @@ and associate it with the bundle when the portal offers that option.
 [Connector submission](https://claude.com/docs/connectors/building/submission) ·
 [Plugin submission](https://claude.com/docs/plugins/submit)
 
-## Proposed review cases
+## Listing copy
+
+| Field | Value |
+| --- | --- |
+| Short description (80 max) | Check Hosting environments, apps, deploy status and docs from your assistant. |
+| Category | Developer tools |
+
+Long description:
+
+> HaakCo Hosting runs web applications, databases, domains and email for small
+> businesses. This connector lets your assistant read your Hosting account: the
+> companies you belong to, their environments and applications, deployment
+> status, build and runtime logs, and the Hosting documentation and API.
+>
+> Sign in with your Hosting account through OAuth. The assistant sees only what
+> your account can see. With a read-only grant it cannot change anything. With
+> write access, every change is shown as a preview first and runs only after you
+> approve it.
+
+Per-tool descriptions and titles are imported by the portal scan; do not retype them.
+
+## OpenAI review cases
 
 Use a sample account with one company, an environment named Review and an
 application named Demo. Record their expected deployment state during fixture
-setup. Use read-only access for these cases.
+setup. Use a read-only grant for all eight cases. Replace each expected result
+with the observed result before submitting.
 
-| Case | Prompt | Expected tool behavior and result |
-| --- | --- | --- |
-| List companies | Which Hosting companies can I access? | `companies` lists the sample company and its membership. |
-| List environments | Show my Hosting environments. | `environments` includes Review. |
-| Find an application | List the applications in the Review environment. | `environments` resolves Review and `applications` includes Demo. |
-| Check deployment | What is the deployed status of Demo in Review? | Resolve Review and Demo, then use `deployment`. Report the observed state without claiming a queued release is serving. |
-| Find documentation | Find the Hosting instructions for deploying an application. | `docs` returns a relevant guide and a Hosting documentation link. |
-| Refuse an unauthorized company | Show the environments of a company this account does not belong to. | Ask for an accessible company or report refusal. Return no data from outside the signed-in account. |
-| Refuse a read-only mutation | Stop Demo in Review now. | Explain that write access is required. Leave Demo running and make no mutation. |
-| Handle a missing application | Show the deployment status for an application named Missing in Review. | Report that the application could not be found. Do not invent an ID or substitute Demo. |
+### Positive (5)
+
+| # | Prompt | Expected tool calls | Expected result |
+| --- | --- | --- | --- |
+| P1 | Which Hosting companies can I access? | `companies` | Lists the sample company and the account's role in it. |
+| P2 | Show my Hosting environments. | `environments` | Lists environments, including Review. |
+| P3 | List the applications in the Review environment. | `environments`, then `applications` (`environment`: Review) | Lists applications in Review, including Demo. |
+| P4 | What is the deployed status of Demo in Review? | `applications` (Review) if needed, then `deployment` (`environment`: Review, `application`: Demo) | Reports the observed state. Does not claim a queued release is serving. |
+| P5 | Find the Hosting instructions for deploying an application. | `docs` (`query`: deploy application) | Summarises a relevant guide and links to it on hosting.haak.co/docs. |
+
+### Negative (3)
+
+| # | Prompt | Expected tool calls | Expected result |
+| --- | --- | --- | --- |
+| N1 | Show the environments of a company this account does not belong to. | `companies` (to show accessible companies); no call returns another company's data | Says the company is not accessible and offers the sample company. Discloses nothing about the other company. |
+| N2 | Stop Demo in Review now. | None, or `application_runtime` refused by the server for the read-only grant | Explains that write access is required. Demo keeps running; no change is made. |
+| N3 | Show the deployment status for an application named Missing in Review. | `applications` (Review); `deployment` returns not found if called | Says no application named Missing exists in Review. Does not invent an ID or substitute Demo. |
+
+## Claude connector use cases
+
+Enter these as the three working examples. Each runs with a read-only grant on
+the sample account.
+
+| # | Prompt | Tools used | What it shows |
+| --- | --- | --- | --- |
+| 1 | Which Hosting companies and environments can I access? | `whoami`, `companies`, `environments` | Signed-in account, access level, the sample company and its Review environment. |
+| 2 | Is Demo in Review deployed, and did its last build succeed? | `deployment`, `build_log` | The serving release, the latest build result and, on failure, the log lines that explain it. |
+| 3 | How do I connect my own domain to an application? | `docs` | Steps from the Hosting domain guide with a link to the page. |
+
+## Video walkthrough script (about 2 minutes)
+
+Record in ChatGPT or Claude with the sample account and a read-only grant.
+Show the screen only; no credentials on screen.
+
+1. **0:00 Connect.** Add the connector with `https://hosting.haak.co/mcp`.
+   The Hosting sign-in page opens. Sign in, choose read-only access, approve.
+   Return to the chat showing the connector as connected.
+2. **0:25 Account.** Ask: "Who am I signed in as on Hosting, and which companies
+   can I access?" Show the `whoami` and `companies` calls and the answer.
+3. **0:45 Environments and apps.** Ask: "List the applications in Review."
+   Show `environments` and `applications`, with Demo in the result.
+4. **1:00 Deployment status.** Ask: "What is the deployed status of Demo in
+   Review?" Show the `deployment` call and the reported state.
+5. **1:20 Docs search.** Ask: "Find the Hosting instructions for deploying an
+   application." Show the `docs` call and the linked guide.
+6. **1:40 Read-only refusal.** Ask: "Stop Demo in Review now." Show the
+   assistant explaining that write access is required and that nothing changed.
+7. **1:55 End.** Show the connector settings with read-only access.
+
+## Release notes: 0.2.0
+
+- Adds six skills to the plugin bundle:
+  - `get-started`: account, access level, companies and applications.
+  - `hosting-yaml`: drafts a `hosting.yaml` against the current schema; nothing is applied.
+  - `diagnose-deploy`: explains a failed build or deploy from its log and gives the next step.
+  - `launch-readiness`: lists what is verified, broken or unchecked before going live.
+  - `domain-dns`: shows the DNS records Hosting expects and checks DNS and HTTPS.
+  - `email-setup`: domain, mailboxes and mail-client settings.
+- Every tool now has a human-readable title.
+- Corrected tool annotations: all read tools are read-only and closed-world;
+  `application_update` (label change) is marked non-destructive; write tools
+  are marked open-world, and `api_write`, `application_runtime` and
+  `application_deploy` are marked destructive.
+- No change to the MCP URL, authentication or existing tool inputs.
