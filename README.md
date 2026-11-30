@@ -6,7 +6,7 @@ your Hosting account and grant the access you want the assistant to have.
 ## Codex
 
 ```sh
-codex plugin marketplace add HaakCo/hosting-plugins
+codex plugin marketplace add haakco/hosting-plugins
 codex plugin add haakco-hosting@haakco-plugins
 ```
 
@@ -16,7 +16,7 @@ Directory and install **HaakCo Hosting**.
 ## Claude Code
 
 ```sh
-claude plugin marketplace add HaakCo/hosting-plugins
+claude plugin marketplace add haakco/hosting-plugins
 claude plugin install haakco-hosting@haakco-plugins
 ```
 

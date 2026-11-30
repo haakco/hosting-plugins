@@ -14,5 +14,5 @@ me which companies I can access.”
 To install from Claude Code:
 
 ```text
-/plugin install haakco-hosting --marketplace HaakCo/hosting-plugins
+/plugin install haakco-hosting --marketplace haakco/hosting-plugins
 ```
