@@ -135,9 +135,7 @@ Show the screen only; no credentials on screen.
   - `launch-readiness`: lists what is verified, broken or unchecked before going live.
   - `domain-dns`: shows the DNS records Hosting expects and checks DNS and HTTPS.
   - `email-setup`: domain, mailboxes and mail-client settings.
-- Every tool now has a human-readable title.
+- Every tool has a human-readable title, also set as `annotations.title`.
 - Corrected tool annotations: all read tools are read-only and closed-world;
-  `application_update` (label change) is marked non-destructive; write tools
-  are marked open-world, and `api_write`, `application_runtime` and
-  `application_deploy` are marked destructive.
+  every write tool is destructive and open-world.
 - No change to the MCP URL, authentication or existing tool inputs.
