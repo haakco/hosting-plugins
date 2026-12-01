@@ -1,13 +1,25 @@
 {
   "name": "haakco-hosting",
+  "displayName": "HaakCo Hosting",
   "description": "Inspect and manage your HaakCo Hosting environments and applications.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
     "name": "HaakCo",
     "url": "https://hosting.haak.co"
   },
   "homepage": "https://hosting.haak.co",
-  "repository": "https://github.com/HaakCo/hosting-plugins",
+  "repository": "https://github.com/haakco/hosting-plugins",
   "license": "MIT",
-  "privacyPolicyUrl": "https://hosting.haak.co/privacy"
+  "keywords": [
+    "hosting",
+    "deployment",
+    "devops",
+    "logs",
+    "dns",
+    "email"
+  ],
+  "privacyPolicyUrl": "https://hosting.haak.co/privacy",
+  "termsOfServiceUrl": "https://hosting.haak.co/terms",
+  "supportUrl": "https://hosting.haak.co/contact",
+  "documentationUrl": "https://hosting.haak.co/docs/mcp"
 }

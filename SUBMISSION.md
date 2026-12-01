@@ -12,7 +12,7 @@
 | Privacy policy | https://hosting.haak.co/privacy |
 | Support | https://hosting.haak.co/contact |
 | Icon | `plugins/haakco-hosting/assets/icon.png` |
-| Version | 0.2.0 |
+| Version | 0.2.1 |
 
 ## OpenAI
 
@@ -125,6 +125,10 @@ Show the screen only; no credentials on screen.
 6. **1:40 Read-only refusal.** Ask: "Stop Demo in Review now." Show the
    assistant explaining that write access is required and that nothing changed.
 7. **1:55 End.** Show the connector settings with read-only access.
+
+## Release notes: 0.2.1
+
+- Claude listing metadata: display name, keywords, terms, support and documentation links.
 
 ## Release notes: 0.2.0
 
