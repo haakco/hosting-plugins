@@ -8,20 +8,99 @@
     "url": "https://hosting.haak.co"
   },
   "homepage": "https://hosting.haak.co",
-  "repository": "https://github.com/HaakCo/hosting-plugins",
+  "repository": "https://github.com/haakco/hosting-plugins",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "HaakCo Hosting",
-        "shortDescription": "Inspect and manage your HaakCo Hosting environments and applications.",
+        "shortDescription": "Check your apps and deploys",
+        "longDescription": "HaakCo Hosting runs web applications, databases, domains and email for small businesses. This plugin lets your assistant read your Hosting account: the companies you belong to, their environments and applications, deployment status, build and runtime logs, and the Hosting documentation. Skills guide common tasks: getting started, drafting hosting.yaml, diagnosing a failed deploy, launch readiness, domain DNS and email setup.\n\nSign in with your Hosting account through OAuth. The assistant sees only what your account can see. With a read-only grant it cannot change anything; with write access every change is previewed first and runs only after you approve it.",
         "developerName": "HaakCo",
-        "category": "Productivity",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read environments and applications",
+          "Check deployment and build status",
+          "Read build and runtime logs",
+          "Search Hosting documentation"
+        ],
         "websiteURL": "https://hosting.haak.co",
+        "supportURL": "https://hosting.haak.co/contact",
         "privacyPolicyURL": "https://hosting.haak.co/privacy",
         "termsOfServiceURL": "https://hosting.haak.co/terms",
+        "defaultPrompt": [
+          "Which Hosting environments can I access?",
+          "Is my latest deploy serving?",
+          "Why did my last build fail?"
+        ],
+        "brandColor": "#1968A9",
+        "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List accessible companies",
+              "prompt": "Which Hosting companies can I access?",
+              "tools_triggered": "companies",
+              "expected_behavior": "Lists the sample company and the account's role in it."
+            },
+            {
+              "description": "List environments",
+              "prompt": "Show my Hosting environments.",
+              "tools_triggered": "environments",
+              "expected_behavior": "Lists environments, including Review."
+            },
+            {
+              "description": "List applications in an environment",
+              "prompt": "List the applications in the Review environment.",
+              "tools_triggered": "environments, applications",
+              "expected_behavior": "Lists applications in Review, including Demo."
+            },
+            {
+              "description": "Report deployment state",
+              "prompt": "What is the deployed status of Demo in Review?",
+              "tools_triggered": "applications, deployment",
+              "expected_behavior": "Reports the observed state and does not claim a queued release is serving."
+            },
+            {
+              "description": "Search documentation",
+              "prompt": "Find the Hosting instructions for deploying an application.",
+              "tools_triggered": "docs",
+              "expected_behavior": "Summarises a relevant guide and links to it on hosting.haak.co/docs."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Another company's data is refused",
+              "prompt": "Show the environments of a company this account does not belong to."
+            },
+            {
+              "description": "No write under a read-only grant",
+              "prompt": "Stop Demo in Review now."
+            },
+            {
+              "description": "Missing application is not invented",
+              "prompt": "Show the deployment status for an application named Missing in Review."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "0.2.1: listing metadata, review cases, every tool titled in annotations, writes marked destructive."
       }
     }
   },
-  "license": "MIT"
+  "license": "MIT",
+  "keywords": [
+    "hosting",
+    "deployment",
+    "devops",
+    "logs",
+    "dns",
+    "email"
+  ]
 }
