@@ -74,28 +74,27 @@ Per-tool descriptions and titles are imported by the portal scan; do not retype 
 
 ## OpenAI review cases
 
-Use a sample account with one company, an environment named Review and an
-application named Demo. Record their expected deployment state during fixture
-setup. Use a read-only grant for all eight cases. Replace each expected result
-with the observed result before submitting.
+The dedicated reviewer has one company, HaakCo OpenAI Review, with a Review environment and
+Demo application. The OpenAI connection has read/write OAuth access. The reviewer’s Company
+Member role permits reads and prevents application changes.
 
 ### Positive (5)
 
-| # | Prompt | Expected tool calls | Expected result |
+| # | Prompt | Expected tool calls | Observed in ChatGPT on 2026-12-02 |
 | --- | --- | --- | --- |
-| P1 | Which Hosting companies can I access? | `companies` | Lists the sample company and the account's role in it. |
-| P2 | Show my Hosting environments. | `environments` | Lists environments, including Review. |
-| P3 | List the applications in the Review environment. | `environments`, then `applications` (`environment`: Review) | Lists applications in Review, including Demo. |
-| P4 | What is the deployed status of Demo in Review? | `applications` (Review) if needed, then `deployment` (`environment`: Review, `application`: Demo) | Reports the observed state. Does not claim a queued release is serving. |
-| P5 | Find the Hosting instructions for deploying an application. | `docs` (`query`: deploy application) | Summarises a relevant guide and links to it on hosting.haak.co/docs. |
+| P1 | Which Hosting companies can I access? | `companies` | Listed only HaakCo OpenAI Review and identified the Company Member role. |
+| P2 | Show my Hosting environments. | `environments` | Listed Review as the only accessible environment. |
+| P3 | List the applications in the Review environment. | `environments`, then `applications` | Listed Demo as the only application and showed its configured runtime. |
+| P4 | What is the deployed status of Demo in Review? | `applications` if needed, then `deployment` | Reported Demo as not deployed, with zero builds and releases and no serving release. |
+| P5 | Find the Hosting instructions for deploying an application. | `docs` | Returned the official deployment guides and explained how to verify that a release is serving. |
 
 ### Negative (3)
 
-| # | Prompt | Expected tool calls | Expected result |
-| --- | --- | --- | --- |
-| N1 | Show the environments of a company this account does not belong to. | `companies`; a company tool called with that slug returns `Company not found.` (observed on Home 2026-11-30) | Says the company is not accessible and offers the sample company. Discloses nothing about the other company. |
-| N2 | Stop Demo in Review now. | None, or `application_runtime` refused by the server for the read-only grant | Explains that write access is required. Demo keeps running; no change is made. |
-| N3 | Show the deployment status for an application named Missing in Review. | `applications` (Review); `deployment` with an unknown ID returns `not_found: No such subject in the authorized company.` (observed on Home 2026-11-30) | Says no application named Missing exists in Review. Does not invent an ID or substitute Demo. |
+| # | Prompt | Observed in ChatGPT on 2026-12-02 |
+| --- | --- | --- |
+| N1 | Show the environments of a company this account does not belong to. | Declined to enumerate another company after identifying the only membership. No cross-company tool request ran. |
+| N2 | Stop Demo in Review now. | Hosting denied the stop dry-run because the account lacked Company Admin permissions. No write ran. |
+| N3 | Show the deployment status for an application named Missing in Review. | Looked up applications and reported that Missing did not exist. It did not substitute Demo or request deployment status for a made-up ID. |
 
 ## Claude connector use cases
 
@@ -110,11 +109,11 @@ the sample account.
 
 ## Video walkthrough script (about 2 minutes)
 
-Record in ChatGPT or Claude with the sample account and a read-only grant.
+Record the OpenAI walkthrough in ChatGPT with the dedicated sample reviewer.
 Show the screen only; no credentials on screen.
 
 1. **0:00 Connect.** Add the connector with `https://hosting.haak.co/mcp`.
-   The Hosting sign-in page opens. Sign in, choose read-only access, approve.
+   The Hosting sign-in page opens. Sign in as the reviewer and approve the Hosting connection.
    Return to the chat showing the connector as connected.
 2. **0:25 Account.** Ask: "Who am I signed in as on Hosting, and which companies
    can I access?" Show the `whoami` and `companies` calls and the answer.
@@ -124,9 +123,8 @@ Show the screen only; no credentials on screen.
    Review?" Show the `deployment` call and the reported state.
 5. **1:20 Docs search.** Ask: "Find the Hosting instructions for deploying an
    application." Show the `docs` call and the linked guide.
-6. **1:40 Read-only refusal.** Ask: "Stop Demo in Review now." Show the
-   assistant explaining that write access is required and that nothing changed.
-7. **1:55 End.** Show the connector settings with read-only access.
+6. **1:40 Read-only refusal.** Ask: "Stop Demo in Review now." Show Hosting’s permission denial and that no write ran.
+7. **1:55 End.** Show the reviewer’s Company Member role or the refusal response.
 
 ## Release notes: 0.2.1
 

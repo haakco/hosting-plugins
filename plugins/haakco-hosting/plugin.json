@@ -44,31 +44,31 @@
               "description": "List accessible companies",
               "prompt": "Which Hosting companies can I access?",
               "tools_triggered": "companies",
-              "expected_behavior": "Lists the sample company and the account's role in it."
+              "expected_behavior": "Lists only HaakCo OpenAI Review and identifies the Company Member role."
             },
             {
               "description": "List environments",
               "prompt": "Show my Hosting environments.",
               "tools_triggered": "environments",
-              "expected_behavior": "Lists environments, including Review."
+              "expected_behavior": "Lists Review as the only accessible environment."
             },
             {
               "description": "List applications in an environment",
               "prompt": "List the applications in the Review environment.",
               "tools_triggered": "environments, applications",
-              "expected_behavior": "Lists applications in Review, including Demo."
+              "expected_behavior": "Lists Demo as the only application in Review and shows its configured runtime."
             },
             {
               "description": "Report deployment state",
               "prompt": "What is the deployed status of Demo in Review?",
               "tools_triggered": "applications, deployment",
-              "expected_behavior": "Reports the observed state and does not claim a queued release is serving."
+              "expected_behavior": "Reports Demo as not deployed, with no recorded builds or releases and no serving release."
             },
             {
               "description": "Search documentation",
               "prompt": "Find the Hosting instructions for deploying an application.",
               "tools_triggered": "docs",
-              "expected_behavior": "Summarises a relevant guide and links to it on hosting.haak.co/docs."
+              "expected_behavior": "Finds the official deployment guides and explains how to verify which release is serving."
             }
           ],
           "negative": [
@@ -77,7 +77,7 @@
               "prompt": "Show the environments of a company this account does not belong to."
             },
             {
-              "description": "No write under a read-only grant",
+              "description": "Company Member cannot stop Demo; Hosting refuses the dry-run and no write runs.",
               "prompt": "Stop Demo in Review now."
             },
             {
