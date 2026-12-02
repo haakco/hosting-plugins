@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "haakco-hosting",
+  "name": "haakco-hosting-chatgpt",
   "description": "Inspect and manage your HaakCo Hosting environments and applications.",
   "version": "0.2.4",
   "author": {
