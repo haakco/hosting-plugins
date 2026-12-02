@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Name | HaakCo Hosting |
-| Description | Check your Hosting environments, applications, and deployment status. Find Hosting documentation and approve changes within your account permissions. |
+| Description | Check and change your Hosting environments and applications: configuration, builds, deployments and logs, within your account permissions. |
 | MCP URL | `https://hosting.haak.co/mcp` |
 | Transport | Streamable HTTP |
 | Authentication | Hosting OAuth with dynamic client registration |
@@ -53,20 +53,22 @@ and associate it with the bundle when the portal offers that option.
 
 | Field | Value |
 | --- | --- |
-| Short description (80 max) | Check Hosting environments, apps, deploy status and docs from your assistant. |
+| Short description (80 max) | Check, build and deploy your Hosting apps from your assistant. |
 | Category | Developer tools |
 
 Long description:
 
 > HaakCo Hosting runs web applications, databases, domains and email for small
-> businesses. This connector lets your assistant read your Hosting account: the
-> companies you belong to, their environments and applications, deployment
-> status, build and runtime logs, and the Hosting documentation and API.
+> businesses. This connector lets your assistant work in your Hosting account:
+> read your companies, environments, applications, deployment status, logs and
+> the Hosting documentation, and make changes such as updating an application's
+> configuration, importing it from its repository, building and deploying it.
 >
-> Sign in with your Hosting account through OAuth. The assistant sees only what
-> your account can see. With a read-only grant it cannot change anything. With
-> write access, every change is shown as a preview first and runs only after you
-> approve it.
+> Sign in with your Hosting account through OAuth and choose read-only or read
+> and write access. The assistant can see and do only what your account allows.
+> Every change can be previewed first, your assistant asks before it runs one,
+> and deletions and payments always need your explicit approval in a form. With
+> a read-only grant it cannot change anything.
 
 Per-tool descriptions and titles are imported by the portal scan; do not retype them.
 
