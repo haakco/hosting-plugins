@@ -3,7 +3,7 @@
   "mcpServers": {
     "haakco-hosting": {
       "type": "streamable-http",
-      "url": "https://hosting.haak.co/mcp"
+      "url": "https://hosting.haak.co/mcp/openai"
     }
   }
 }

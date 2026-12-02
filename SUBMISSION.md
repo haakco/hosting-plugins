@@ -16,7 +16,8 @@
 
 ## OpenAI
 
-Use the OpenAI Platform submission portal and choose **With MCP**. Complete
+Use the OpenAI Platform submission portal and choose **With MCP**. The OpenAI package uses
+`https://hosting.haak.co/mcp/openai` with dedicated Hosting read and write tools. Complete
 publisher verification and serve the exact plain-text challenge at the URL
 shown in the portal. Connect with OAuth, select dynamic registration, and
 scan the tools after the submitted definitions are deployed.

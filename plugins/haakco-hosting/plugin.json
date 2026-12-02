@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "haakco-hosting",
   "description": "Inspect and manage your HaakCo Hosting environments and applications.",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "author": {
     "name": "HaakCo",
     "url": "https://hosting.haak.co"
@@ -91,7 +91,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "0.2.3: verified reviewer cases and walkthrough. Tools include titles and write annotations."
+        "release_notes": "0.2.4: dedicated Hosting tools, reviewer cases, and walkthrough."
       }
     }
   },
