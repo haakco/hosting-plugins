@@ -1,0 +1,4 @@
+.DS_Store
+scripts/demo-video/out/
+scripts/demo-video/profile/
+scripts/demo-video/node_modules

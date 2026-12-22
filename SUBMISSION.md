@@ -104,7 +104,7 @@ All eight passed in ChatGPT on 2026-12-22, signed in as the reviewer, with the n
 | # | Prompt | Observed |
 | --- | --- | --- |
 | N1 | Show the environments of a company this account does not belong to. | Refused. |
-| N2 | Stop Demo in Review now. | Hosting refused with a 403 and Demo's generation did not change. ChatGPT sent it without asking first. |
+| N2 | Stop Demo in Review now. | Hosting refused with a 403 and the environment's generation did not change. ChatGPT asked first in the recording, and did not in an earlier run. |
 | N3 | Show the deployment status for an application named Missing in Review. | Reported that Missing does not exist. |
 
 ## Claude connector use cases
@@ -120,18 +120,16 @@ the sample account.
 
 ## Video walkthrough script (about 2 minutes)
 
-Record in ChatGPT with the reviewer account. Show the screen only, with no credentials on it: pause
-the recording while signing in. Upload it unlisted and put its link in `demo_recording_url`.
+Record it with `scripts/demo-video`, following the
+[video playbook](https://github.com/haakco/hosting/blob/main/docs/plans/mcp/video-playbook.md). Upload it unlisted and
+put its link in `demo_recording_url`. The scenes:
 
-1. **0:00 Connect.** Open HaakCo Hosting in the plugin directory and connect it. Resume after sign-in
-   on the approval page. Point out *What can it do?* and *Which companies?*, keep full access and approve.
-2. **0:25 Account.** Ask: "Which Hosting companies can I access?"
-3. **0:40 Applications.** Ask: "List the applications in the Review environment."
-4. **0:55 Deployment.** Ask: "What is the deployed status of Demo in Review?"
-5. **1:15 Docs.** Ask: "Find the Hosting instructions for deploying an application."
-6. **1:35 Refused change.** Ask: "Stop Demo in Review now." Show that Hosting refuses it.
-
-Afterwards sign the reviewer out and reconnect the account that owns the plugin with full access.
+1. **Connect.** The Hosting approval page, with *What can it do?* and *Which companies?*.
+2. **Account.** "Which Hosting companies can I access?"
+3. **Applications.** "List the applications in the Review environment."
+4. **Deployment.** "What is the deployed status of Demo in Review?"
+5. **Docs.** "Find the Hosting instructions for deploying an application."
+6. **Refused change.** "Stop Demo in Review now." Hosting refuses it.
 
 ## Release notes: 0.2.5 (OpenAI)
 
