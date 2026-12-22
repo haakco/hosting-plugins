@@ -12,12 +12,12 @@
 | Privacy policy | https://hosting.haak.co/privacy |
 | Support | https://hosting.haak.co/contact |
 | Icon | `plugins/haakco-hosting/assets/icon.png` |
-| Version | 0.2.1 |
+| Version | 0.2.2 (Claude), 0.2.5 (OpenAI) |
 
 ## OpenAI
 
 Use the OpenAI Platform submission portal and choose **With MCP**. The OpenAI package uses
-`https://hosting.haak.co/mcp/openai` with dedicated Hosting read and write tools. Complete
+`https://hosting.haak.co/mcp/openai`, which lists the same five tools as `/mcp`. Complete
 publisher verification and serve the exact plain-text challenge at the URL
 shown in the portal. Connect with OAuth, select dynamic registration, and
 scan the tools after the submitted definitions are deployed.
@@ -79,14 +79,18 @@ The dedicated reviewer has one company, HaakCo OpenAI Review, with a Review envi
 Demo application. The OpenAI connection has read/write OAuth access. The reviewer’s Company
 Member role permits reads and prevents application changes.
 
+**Run these cases again before resubmitting.** The observed results below were recorded with the
+per-feature tools that Hosting v1.0.1209 replaced on 2026-12-22. The expected tool calls are for the
+five-tool server and have not been observed in ChatGPT yet.
+
 ### Positive (5)
 
 | # | Prompt | Expected tool calls | Observed in ChatGPT on 2026-12-02 |
 | --- | --- | --- | --- |
-| P1 | Which Hosting companies can I access? | `companies` | Listed only HaakCo OpenAI Review and identified the Company Member role. |
-| P2 | Show my Hosting environments. | `environments` | Listed Review as the only accessible environment. |
-| P3 | List the applications in the Review environment. | `environments`, then `applications` | Listed Demo as the only application and showed its configured runtime. |
-| P4 | What is the deployed status of Demo in Review? | `applications` if needed, then `deployment` | Reported Demo as not deployed, with zero builds and releases and no serving release. |
+| P1 | Which Hosting companies can I access? | `whoami` | Listed only HaakCo OpenAI Review and identified the Company Member role. |
+| P2 | Show my Hosting environments. | `api_read` (`hostingEnvironment.index`) | Listed Review as the only accessible environment. |
+| P3 | List the applications in the Review environment. | `api_read` (`hostingEnvironment.index`, then `hostingApplication.index`) | Listed Demo as the only application and showed its configured runtime. |
+| P4 | What is the deployed status of Demo in Review? | `api_read` (`hostingApplication.index` if needed, then `hostingDeployment.show`) | Reported Demo as not deployed, with zero builds and releases and no serving release. |
 | P5 | Find the Hosting instructions for deploying an application. | `docs` | Returned the official deployment guides and explained how to verify that a release is serving. |
 
 ### Negative (3)
@@ -104,8 +108,8 @@ the sample account.
 
 | # | Prompt | Tools used | What it shows |
 | --- | --- | --- | --- |
-| 1 | Which Hosting companies and environments can I access? | `whoami`, `companies`, `environments` | Signed-in account, access level, the sample company and its Review environment. |
-| 2 | Is Demo in Review deployed, and did its last build succeed? | `deployment`, `build_log` | The serving release, the latest build result and, on failure, the log lines that explain it. |
+| 1 | Which Hosting companies and environments can I access? | `whoami`, `api_read` (`hostingEnvironment.index`) | Signed-in account, access level, the sample company and its Review environment. |
+| 2 | Is Demo in Review deployed, and did its last build succeed? | `api_read` (`hostingDeployment.show`, `hostingDeployment.buildLog`) | The serving release, the latest build result and, on failure, the log lines that explain it. |
 | 3 | How do I connect my own domain to an application? | `docs` | Steps from the Hosting domain guide with a link to the page. |
 
 ## Video walkthrough script (about 2 minutes)
@@ -117,15 +121,22 @@ Show the screen only; no credentials on screen.
    The Hosting sign-in page opens. Sign in as the reviewer and approve the Hosting connection.
    Return to the chat showing the connector as connected.
 2. **0:25 Account.** Ask: "Who am I signed in as on Hosting, and which companies
-   can I access?" Show the `whoami` and `companies` calls and the answer.
+   can I access?" Show the `whoami` call and the answer.
 3. **0:45 Environments and apps.** Ask: "List the applications in Review."
-   Show `environments` and `applications`, with Demo in the result.
+   Show the `api_read` calls, with Demo in the result.
 4. **1:00 Deployment status.** Ask: "What is the deployed status of Demo in
-   Review?" Show the `deployment` call and the reported state.
+   Review?" Show the `api_read` call and the reported state.
 5. **1:20 Docs search.** Ask: "Find the Hosting instructions for deploying an
    application." Show the `docs` call and the linked guide.
 6. **1:40 Read-only refusal.** Ask: "Stop Demo in Review now." Show Hosting’s permission denial and that no write ran.
 7. **1:55 End.** Show the reviewer’s Company Member role or the refusal response.
+
+## Release notes: 0.2.5 (OpenAI) and 0.2.2 (Claude)
+
+- Hosting now has five tools: `whoami`, `docs`, `api_search`, `api_read` and `api_write`. They replace
+  the per-feature tools and cover the same tasks. The skills name the operations to use.
+- OAuth asks for two scopes, `mcp:read` and `mcp:write`. They cover everything the account can read or
+  change through the Hosting API.
 
 ## Release notes: 0.2.1
 

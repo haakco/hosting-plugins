@@ -7,7 +7,9 @@ description: Check whether a HaakCo Hosting application is ready to go live and 
 
 This workflow is read-only.
 
-1. Resolve the environment and application. Call `application_show`, `deployment` and `services`.
+1. Resolve the environment and application with `api_read` (`hostingEnvironment.index`, then
+   `hostingApplication.index`). Read `hostingApplication.show`, `hostingDeployment.show` and
+   `hosting.services.index`.
 2. Check the domains with `api_search` (query `domains`) and `api_read`: which hostnames are
    attached, whether DNS points at Hosting and whether HTTPS certificates are issued. Use `docs`
    with `add a domain` for what each state means.
@@ -16,5 +18,5 @@ This workflow is read-only.
    - **Problems**: failed or missing items, each with its next action.
    - **Unknown**: anything the tools could not check.
 
-Only call a release serving when `deployment` reports it serving. Queued, building and built are
+Only call a release serving when `hostingDeployment.show` reports it serving. Queued, building and built are
 not live.

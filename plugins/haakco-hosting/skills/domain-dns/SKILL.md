@@ -6,7 +6,8 @@ description: Connect a domain to a HaakCo Hosting application and set up its DNS
 # Connect a domain and set up DNS
 
 1. Call `docs` with `add a domain`, then with `dns`, and read the full sections.
-2. Find the application and the domain with `applications` and `api_search` (query `domains`).
+2. Find the application with `api_read` (`hostingApplication.index`) and the domain operations with
+   `api_search` (query `domains`).
    Check whether the domain's ownership is verified and whether its DNS is hosted by Hosting or
    by another provider.
 3. Show the exact records Hosting expects, as reported by the API, not from memory.
