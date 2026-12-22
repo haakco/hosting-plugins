@@ -43,7 +43,8 @@ The plugin includes skills for common Hosting tasks. Ask in plain words:
 | “Connect example.com to my app.” | Shows the DNS records Hosting expects and checks DNS and HTTPS. |
 | “Set up email for example.com.” | Walks through domain, mailboxes and mail-client settings. |
 
-Changes always show a preview and wait for your approval. A read-only grant cannot change anything.
+When you connect, you choose full access or read only, and all your companies or only some. Hosting enforces
+that on every call. Your assistant's own settings decide when it asks before a change.
 
 [Hosting documentation](https://hosting.haak.co/docs/mcp) ·
 [Support](https://hosting.haak.co/contact) ·

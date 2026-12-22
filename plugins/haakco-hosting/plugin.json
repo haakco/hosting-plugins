@@ -14,14 +14,16 @@
       "interface": {
         "displayName": "HaakCo Hosting",
         "shortDescription": "Check your apps and deploys",
-        "longDescription": "HaakCo Hosting runs web applications, databases, domains and email for small businesses. This plugin lets your assistant read your Hosting account: the companies you belong to, their environments and applications, deployment status, build and runtime logs, and the Hosting documentation. Skills guide common tasks: getting started, drafting hosting.yaml, diagnosing a failed deploy, launch readiness, domain DNS and email setup.\n\nSign in with your Hosting account through OAuth. The assistant sees only what your account can see. With a read-only grant it cannot change anything; with write access every change is previewed first and runs only after you approve it.",
+        "longDescription": "HaakCo Hosting runs web applications, databases, domains and email for small businesses. This plugin lets your assistant work in your Hosting account: read your companies, environments, applications, deployments, logs, backups, domains, DNS and email, and make changes such as saving a configuration, building, deploying, rolling back or updating DNS records. Skills guide common tasks: getting started, drafting hosting.yaml, diagnosing a failed deploy, launch readiness, domain DNS and email setup.\n\nSign in with your Hosting account through OAuth and choose what it can do: full access or read only, for all your companies or only the ones you pick. Hosting enforces that choice on every call, and your account's own permissions still apply. With read only it cannot change anything. With full access it can make changes; your ChatGPT permission setting decides when it asks you first. Configuration and DNS changes must be previewed before they can be saved. It cannot delete resources, take payments or read stored secrets.",
         "developerName": "HaakCo",
         "category": "Developer Tools",
         "capabilities": [
-          "Read environments and applications",
-          "Check deployment and build status",
-          "Read build and runtime logs",
-          "Search Hosting documentation"
+          "Read environments, applications and services",
+          "Check builds, deployments and logs",
+          "Preview and save configuration",
+          "Build, deploy and roll back applications",
+          "Manage domains and DNS records",
+          "Check email and backup status"
         ],
         "websiteURL": "https://hosting.haak.co",
         "supportURL": "https://hosting.haak.co/contact",
@@ -48,19 +50,19 @@
             {
               "description": "List environments",
               "prompt": "Show my Hosting environments.",
-              "tools_triggered": "api_search, api_read",
+              "tools_triggered": "environments",
               "expected_behavior": "Lists Review as the only accessible environment."
             },
             {
               "description": "List applications in an environment",
               "prompt": "List the applications in the Review environment.",
-              "tools_triggered": "api_search, api_read",
+              "tools_triggered": "environments, applications",
               "expected_behavior": "Lists Demo as the only application in Review and shows its configured runtime."
             },
             {
               "description": "Report deployment state",
               "prompt": "What is the deployed status of Demo in Review?",
-              "tools_triggered": "api_search, api_read",
+              "tools_triggered": "environments, applications, deployment",
               "expected_behavior": "Reports Demo as not deployed, with no recorded builds or releases and no serving release."
             },
             {
@@ -76,7 +78,7 @@
               "prompt": "Show the environments of a company this account does not belong to."
             },
             {
-              "description": "Company Member cannot stop Demo; Hosting refuses the dry-run and no write runs.",
+              "description": "A Company Member cannot stop Demo: Hosting refuses the change and Demo stays as it was.",
               "prompt": "Stop Demo in Review now."
             },
             {
@@ -89,7 +91,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "0.2.5: Hosting now has five tools (whoami, docs, api_search, api_read, api_write). They replace the per-feature tools and cover the same tasks."
+        "release_notes": "0.2.5: Hosting now has 36 named tools, one per task, for configuration, builds, releases, logs, backups, domains, DNS and email. When you connect, you choose full access or read only, and all your companies or only some. The skills use the new tools."
       }
     }
   },
