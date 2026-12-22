@@ -11,7 +11,7 @@
 | Documentation | https://hosting.haak.co/docs/mcp |
 | Privacy policy | https://hosting.haak.co/privacy |
 | Support | https://hosting.haak.co/contact |
-| Icon | `plugins/haakco-hosting/assets/icon.png` |
+| Icon | `openai/icon.png` |
 | Version | 0.2.2 (Claude), 0.2.5 (OpenAI) |
 
 ## OpenAI
@@ -21,6 +21,10 @@ Use the OpenAI Platform submission portal and choose **With MCP**. The OpenAI pa
 publisher verification and serve the exact plain-text challenge at the URL
 shown in the portal. Connect with OAuth, select dynamic registration, and
 scan the tools after the submitted definitions are deployed.
+
+Build the upload with `python3 scripts/build_openai_zip.py <output.zip>`. It adds the logo to the
+shared plugin. Keep image files and image paths out of `plugins/haakco-hosting`, apart from
+`.claude-plugin/icon.png`: the Claude directory refused 0.2.1 for them.
 
 Prepare an isolated sample-data account with immediate login, an accessible
 video walkthrough, and release notes. Enter credentials in the portal's review

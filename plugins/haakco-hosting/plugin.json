@@ -32,9 +32,7 @@
           "Is my latest deploy serving?",
           "Why did my last build fail?"
         ],
-        "brandColor": "#1968A9",
-        "composerIcon": "./assets/icon.png",
-        "logo": "./assets/icon.png"
+        "brandColor": "#1968A9"
       },
       "onboardingSkill": "./skills/get-started/SKILL.md",
       "review": {
