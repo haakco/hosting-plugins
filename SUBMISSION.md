@@ -12,7 +12,7 @@
 | Privacy policy | https://hosting.haak.co/privacy |
 | Support | https://hosting.haak.co/contact |
 | Icon | `openai/icon.png` |
-| Version | 0.2.3 (Claude), 0.2.5 (OpenAI) |
+| Version | 0.2.3 (Claude), 0.2.6 (OpenAI) |
 
 ## OpenAI
 
@@ -25,6 +25,9 @@ scan the tools after the submitted definitions are deployed.
 Build the upload with `python3 scripts/build_openai_zip.py <output.zip>`. It adds the logo to the
 shared plugin. Keep image files and image paths out of `plugins/haakco-hosting`, apart from
 `.claude-plugin/icon.png`: the Claude directory refused 0.2.1 for them.
+
+The script also leaves out Claude's `.mcp.json`. OpenAI approved 0.2.5 with it inside, then refused to
+publish it with "Invalid plugin bundle", because that file names `/mcp` instead of `/mcp/openai`.
 
 Prepare an isolated sample-data account with immediate login, an accessible
 video walkthrough, and release notes. Enter credentials in the portal's review
@@ -131,7 +134,7 @@ put its link in `demo_recording_url`. The scenes:
 5. **Docs.** "Find the Hosting instructions for deploying an application."
 6. **Refused change.** "Stop Demo in Review now." Hosting refuses it.
 
-## Release notes: 0.2.5 (OpenAI)
+## Release notes: 0.2.6 (OpenAI)
 
 - 36 named tools, one per task: configuration, builds, releases, logs, backups, domains, DNS and email.
 - The person connecting chooses full access or read only, and all their companies or only some.
