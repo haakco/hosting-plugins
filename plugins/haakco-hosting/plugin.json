@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "haakco-hosting-chatgpt",
   "description": "Inspect and manage your HaakCo Hosting environments and applications.",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "author": {
     "name": "HaakCo",
     "url": "https://hosting.haak.co"
@@ -44,25 +44,25 @@
             {
               "description": "List accessible companies",
               "prompt": "Which Hosting companies can I access?",
-              "tools_triggered": "companies",
+              "tools_triggered": "whoami",
               "expected_behavior": "Lists only HaakCo OpenAI Review and identifies the Company Member role."
             },
             {
               "description": "List environments",
               "prompt": "Show my Hosting environments.",
-              "tools_triggered": "environments",
+              "tools_triggered": "api_search, api_read",
               "expected_behavior": "Lists Review as the only accessible environment."
             },
             {
               "description": "List applications in an environment",
               "prompt": "List the applications in the Review environment.",
-              "tools_triggered": "environments, applications",
+              "tools_triggered": "api_search, api_read",
               "expected_behavior": "Lists Demo as the only application in Review and shows its configured runtime."
             },
             {
               "description": "Report deployment state",
               "prompt": "What is the deployed status of Demo in Review?",
-              "tools_triggered": "applications, deployment",
+              "tools_triggered": "api_search, api_read",
               "expected_behavior": "Reports Demo as not deployed, with no recorded builds or releases and no serving release."
             },
             {
@@ -91,7 +91,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "0.2.4: dedicated Hosting tools, reviewer cases, and walkthrough."
+        "release_notes": "0.2.5: Hosting now has five tools (whoami, docs, api_search, api_read, api_write). They replace the per-feature tools and cover the same tasks."
       }
     }
   },

@@ -7,9 +7,11 @@ description: First steps with HaakCo Hosting. Use when the user has just connect
 
 1. Call `whoami`. Tell the user which account is signed in, their company memberships and
    whether the grant is read-only or read-write. Explain that read-only cannot change anything.
-2. Call `companies`. If there is more than one, ask which one to use unless the request names it.
-3. Call `environments` for that company, then `applications` for the environment the user picks.
-   Show each application's name and what `deployment` reports as serving. A queued or building
+2. If `whoami` lists more than one company, ask which one to use unless the request names it. Pass
+   its slug as `company` on every `api_read` and `api_write`.
+3. With `api_read`, read `hostingEnvironment.index` for that company, then
+   `hostingApplication.index` for the environment the user picks. Show each application's name and
+   what `hostingDeployment.show` reports as serving. A queued or building
    release is not serving.
 4. Offer next steps the user can ask for in plain words, for example "why did my last deploy
    fail?", "is my site ready to launch?", "connect my domain", "set up email" or "write my
