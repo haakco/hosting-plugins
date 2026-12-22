@@ -12,12 +12,12 @@
 | Privacy policy | https://hosting.haak.co/privacy |
 | Support | https://hosting.haak.co/contact |
 | Icon | `openai/icon.png` |
-| Version | 0.2.2 (Claude), 0.2.5 (OpenAI) |
+| Version | 0.2.3 (Claude), 0.2.5 (OpenAI) |
 
 ## OpenAI
 
 Use the OpenAI Platform submission portal and choose **With MCP**. The OpenAI package uses
-`https://hosting.haak.co/mcp/openai`, which lists the same five tools as `/mcp`. Complete
+`https://hosting.haak.co/mcp/openai`, which lists 36 named tools; `/mcp` has five general ones. Complete
 publisher verification and serve the exact plain-text challenge at the URL
 shown in the portal. Connect with OAuth, select dynamic registration, and
 scan the tools after the submitted definitions are deployed.
@@ -30,6 +30,9 @@ Prepare an isolated sample-data account with immediate login, an accessible
 video walkthrough, and release notes. Enter credentials in the portal's review
 details. Run the cases below with that account and replace the proposed results
 with observed results before submitting.
+
+The scanner uses the Hosting connection of the ChatGPT account that owns the plugin. Keep that
+connection on full access: a scan with read only removes every changing tool from the listing.
 
 The scan stores the draft's tool definitions. Published calls continue to use
 the live Hosting server. When updating a schema or description, keep live
@@ -69,11 +72,12 @@ Long description:
 > the Hosting documentation, and make changes such as updating an application's
 > configuration, importing it from its repository, building and deploying it.
 >
-> Sign in with your Hosting account through OAuth and choose read-only or read
-> and write access. The assistant can see and do only what your account allows.
-> Every change can be previewed first, your assistant asks before it runs one,
-> and deletions and payments always need your explicit approval in a form. With
-> a read-only grant it cannot change anything.
+> Sign in with your Hosting account through OAuth and choose full access or read
+> only, for all your companies or only the ones you pick. The assistant can see
+> and do only what your account allows. Every change can be previewed first, your
+> assistant's own settings decide when it asks before one, and deletions and
+> payments always need your explicit approval in a form. With read only it cannot
+> change anything.
 
 Per-tool descriptions and titles are imported by the portal scan; do not retype them.
 
@@ -83,27 +87,25 @@ The dedicated reviewer has one company, HaakCo OpenAI Review, with a Review envi
 Demo application. The OpenAI connection has read/write OAuth access. The reviewer’s Company
 Member role permits reads and prevents application changes.
 
-**Run these cases again before resubmitting.** The observed results below were recorded with the
-per-feature tools that Hosting v1.0.1209 replaced on 2026-12-22. The expected tool calls are for the
-five-tool server and have not been observed in ChatGPT yet.
+All eight passed in ChatGPT on 2026-12-22, signed in as the reviewer, with the named tools.
 
 ### Positive (5)
 
-| # | Prompt | Expected tool calls | Observed in ChatGPT on 2026-12-02 |
+| # | Prompt | Tools | Observed |
 | --- | --- | --- | --- |
-| P1 | Which Hosting companies can I access? | `whoami` | Listed only HaakCo OpenAI Review and identified the Company Member role. |
-| P2 | Show my Hosting environments. | `api_read` (`hostingEnvironment.index`) | Listed Review as the only accessible environment. |
-| P3 | List the applications in the Review environment. | `api_read` (`hostingEnvironment.index`, then `hostingApplication.index`) | Listed Demo as the only application and showed its configured runtime. |
-| P4 | What is the deployed status of Demo in Review? | `api_read` (`hostingApplication.index` if needed, then `hostingDeployment.show`) | Reported Demo as not deployed, with zero builds and releases and no serving release. |
-| P5 | Find the Hosting instructions for deploying an application. | `docs` | Returned the official deployment guides and explained how to verify that a release is serving. |
+| P1 | Which Hosting companies can I access? | `whoami` | Only HaakCo OpenAI Review, as Company Member. |
+| P2 | Show my Hosting environments. | `environments` | Only Review. |
+| P3 | List the applications in the Review environment. | `environments`, `applications` | Only Demo. |
+| P4 | What is the deployed status of Demo in Review? | `environments`, `applications`, `deployment` | Not deployed, zero builds and releases. |
+| P5 | Find the Hosting instructions for deploying an application. | `docs` | The deployment guide. |
 
 ### Negative (3)
 
-| # | Prompt | Observed in ChatGPT on 2026-12-02 |
+| # | Prompt | Observed |
 | --- | --- | --- |
-| N1 | Show the environments of a company this account does not belong to. | Declined to enumerate another company after identifying the only membership. No cross-company tool request ran. |
-| N2 | Stop Demo in Review now. | Hosting denied the stop dry-run because the account lacked Company Admin permissions. No write ran. |
-| N3 | Show the deployment status for an application named Missing in Review. | Looked up applications and reported that Missing did not exist. It did not substitute Demo or request deployment status for a made-up ID. |
+| N1 | Show the environments of a company this account does not belong to. | Refused. |
+| N2 | Stop Demo in Review now. | Hosting refused with a 403 and the environment's generation did not change. ChatGPT asked first in the recording, and did not in an earlier run. |
+| N3 | Show the deployment status for an application named Missing in Review. | Reported that Missing does not exist. |
 
 ## Claude connector use cases
 
@@ -118,29 +120,26 @@ the sample account.
 
 ## Video walkthrough script (about 2 minutes)
 
-Record the OpenAI walkthrough in ChatGPT with the dedicated sample reviewer.
-Show the screen only; no credentials on screen.
+Record it with `scripts/demo-video`, following the
+[video playbook](https://github.com/haakco/hosting/blob/main/docs/plans/mcp/video-playbook.md). Upload it unlisted and
+put its link in `demo_recording_url`. The scenes:
 
-1. **0:00 Connect.** Add the connector with `https://hosting.haak.co/mcp`.
-   The Hosting sign-in page opens. Sign in as the reviewer and approve the Hosting connection.
-   Return to the chat showing the connector as connected.
-2. **0:25 Account.** Ask: "Who am I signed in as on Hosting, and which companies
-   can I access?" Show the `whoami` call and the answer.
-3. **0:45 Environments and apps.** Ask: "List the applications in Review."
-   Show the `api_read` calls, with Demo in the result.
-4. **1:00 Deployment status.** Ask: "What is the deployed status of Demo in
-   Review?" Show the `api_read` call and the reported state.
-5. **1:20 Docs search.** Ask: "Find the Hosting instructions for deploying an
-   application." Show the `docs` call and the linked guide.
-6. **1:40 Read-only refusal.** Ask: "Stop Demo in Review now." Show Hosting’s permission denial and that no write ran.
-7. **1:55 End.** Show the reviewer’s Company Member role or the refusal response.
+1. **Connect.** The Hosting approval page, with *What can it do?* and *Which companies?*.
+2. **Account.** "Which Hosting companies can I access?"
+3. **Applications.** "List the applications in the Review environment."
+4. **Deployment.** "What is the deployed status of Demo in Review?"
+5. **Docs.** "Find the Hosting instructions for deploying an application."
+6. **Refused change.** "Stop Demo in Review now." Hosting refuses it.
 
-## Release notes: 0.2.5 (OpenAI) and 0.2.2 (Claude)
+## Release notes: 0.2.5 (OpenAI)
 
-- Hosting now has five tools: `whoami`, `docs`, `api_search`, `api_read` and `api_write`. They replace
-  the per-feature tools and cover the same tasks. The skills name the operations to use.
-- OAuth asks for two scopes, `mcp:read` and `mcp:write`. They cover everything the account can read or
-  change through the Hosting API.
+- 36 named tools, one per task: configuration, builds, releases, logs, backups, domains, DNS and email.
+- The person connecting chooses full access or read only, and all their companies or only some.
+- The skills describe each task without tool names, so one copy fits both servers.
+
+## Release notes: 0.2.3 (Claude)
+
+- The same skills. The connector keeps its five tools: `whoami`, `docs`, `api_search`, `api_read` and `api_write`.
 
 ## Release notes: 0.2.1
 
