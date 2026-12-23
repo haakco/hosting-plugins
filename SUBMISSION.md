@@ -27,8 +27,9 @@ shared plugin. Keep image files and image paths out of `plugins/haakco-hosting`,
 `.claude-plugin/icon.png`: the Claude directory refused 0.2.1 for them.
 
 The script packs only `plugin.json`, `mcp.json`, `skills/` and the logo, the same files as the published
-0.2.4. OpenAI approved 0.2.5, 0.2.6 and 0.2.7 but refused to publish them with "Invalid plugin bundle". The cause
-is not known: 0.2.7 has the same file list as 0.2.4 and was still refused.
+0.2.4. OpenAI approved 0.2.5, 0.2.6 and 0.2.7 but refused to publish them with "Invalid plugin bundle". Other
+developers have had the same error since 2026-12-22, so it is most likely a fault at OpenAI. 0.2.7 is approved:
+publish it once OpenAI reports a fix, and submit no new version for this error.
 
 Prepare an isolated sample-data account with immediate login, an accessible
 video walkthrough, and release notes. Enter credentials in the portal's review
