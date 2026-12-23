@@ -12,7 +12,7 @@
 | Privacy policy | https://hosting.haak.co/privacy |
 | Support | https://hosting.haak.co/contact |
 | Icon | `openai/icon.png` |
-| Version | 0.2.3 (Claude), 0.2.6 (OpenAI) |
+| Version | 0.2.3 (Claude), 0.2.7 (OpenAI) |
 
 ## OpenAI
 
@@ -26,8 +26,10 @@ Build the upload with `python3 scripts/build_openai_zip.py <output.zip>`. It add
 shared plugin. Keep image files and image paths out of `plugins/haakco-hosting`, apart from
 `.claude-plugin/icon.png`: the Claude directory refused 0.2.1 for them.
 
-The script also leaves out Claude's `.mcp.json`. OpenAI approved 0.2.5 with it inside, then refused to
-publish it with "Invalid plugin bundle", because that file names `/mcp` instead of `/mcp/openai`.
+The script packs only `plugin.json`, `mcp.json`, `skills/` and the logo, the same files as the published
+0.2.4. OpenAI approved 0.2.5, 0.2.6 and 0.2.7 but refused to publish them with "Invalid plugin bundle". Other
+developers have had the same error since 2026-12-22, so it is most likely a fault at OpenAI. 0.2.7 is approved:
+publish it once OpenAI reports a fix, and submit no new version for this error.
 
 Prepare an isolated sample-data account with immediate login, an accessible
 video walkthrough, and release notes. Enter credentials in the portal's review
@@ -134,7 +136,7 @@ put its link in `demo_recording_url`. The scenes:
 5. **Docs.** "Find the Hosting instructions for deploying an application."
 6. **Refused change.** "Stop Demo in Review now." Hosting refuses it.
 
-## Release notes: 0.2.6 (OpenAI)
+## Release notes: 0.2.7 (OpenAI)
 
 - 36 named tools, one per task: configuration, builds, releases, logs, backups, domains, DNS and email.
 - The person connecting chooses full access or read only, and all their companies or only some.
